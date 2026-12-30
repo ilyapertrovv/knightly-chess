@@ -1,0 +1,78 @@
+{
+  "Online & community": {
+    "online.rated": "Rated matchmaking",
+    "online.casual": "Casual matchmaking",
+    "online.create": "Create private rooms",
+    "online.join": "Join private rooms",
+    "friends.send": "Send friend requests",
+    "friends.receive": "Receive friend requests",
+    "chat.send": "Send messages",
+    "chat.receive": "Receive messages",
+    "invite.send": "Challenge friends",
+    "invite.receive": "Receive challenges",
+    "goldLines": "Extended opening practice"
+  },
+  "Play & review": {
+    "Play": "Play",
+    "Analysis": "Game review",
+    "Study": "Study",
+    "History": "Game history",
+    "Custom Starting Positions": "Position editor",
+    "Arena": "Arena",
+    "Champions League": "Champions League",
+    "Stats": "Statistics"
+  },
+  "Training": {
+    "Learn": "Learning library",
+    "Puzzles": "Puzzle library",
+    "Puzzle Rush": "Puzzle Rush",
+    "Defense": "Defense",
+    "Patterns": "Patterns",
+    "Openings": "Openings",
+    "Train": "Daily training",
+    "Find the Punishment": "Find the Punishment",
+    "Grandmaster Challenge": "Grandmaster Challenge",
+    "Invisible Threats": "Invisible Threats",
+    "Bot Blind Test": "Bot Blind Test",
+    "Trade or Keep": "Trade or Keep",
+    "Endgame Laboratory": "Endgame Laboratory"
+  },
+  "Game modes": {
+    "mode.local": "Pass & Play",
+    "mode.online": "Online play",
+    "mode.max": "Stockfish Max",
+    "mode.rated": "Stockfish Elo",
+    "mode.maia": "Maia 3",
+    "mode.coach": "Play Coach",
+    "mode.style": "Personality",
+    "mode.clubBot": "Club bot",
+    "mode.dragon": "Dragon",
+    "mode.rodent": "Rodent"
+  },
+  "Chess sets": {
+    "pieces.classic": "Classic",
+    "pieces.pearl": "Pearl",
+    "pieces.regal": "Regal",
+    "pieces.glacier": "Glacier",
+    "pieces.walnut": "Walnut"
+  },
+  "Player features": {
+    "flags.feedback": "Post-game feedback",
+    "flags.skills": "Skill feedback",
+    "flags.narrate": "Spoken coaching",
+    "flags.ratings": "In-game ratings",
+    "flags.badges": "Member badges",
+    "flags.premove": "Premoves",
+    "flags.voice": "Voice moves",
+    "flags.daily": "Daily puzzle on Home",
+    "flags.recommended": "Recommended games",
+    "flags.featured": "Featured events",
+    "flair": "Flair",
+    "avatar": "Profile photo"
+  },
+  "Account": {
+    "backup": "Save cloud progress",
+    "restore": "Restore cloud progress",
+    "coachChoice": "Change coach"
+  }
+}

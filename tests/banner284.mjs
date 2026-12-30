@@ -1,0 +1,33 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+try{for(const width of [1366,390,320]){
+const p=await b.newPage({viewport:{width,height:820},hasTouch:width<600})
+p.setDefaultTimeout(7000)
+const errors=[];p.on('pageerror',e=>errors.push(e.message))
+const btn=name=>p.getByRole('button',{name,exact:true}).first()
+const click=async name=>width<600?btn(name).tap():btn(name).click()
+const profile=async()=>{await p.locator('.playGrid').waitFor();await p.keyboard.press('/');await p.getByLabel('Search Knightly').fill('Profile');await p.locator('dialog .menuItems button').filter({hasText:/^Profile$/}).first().click();await p.locator('.bannerMode').waitFor()}
+await p.goto('http://localhost:4496')
+await profile()
+const banner=p.locator('.playerBanner')
+const active=()=>banner.evaluate(el=>el.getAnimations({subtree:true}).length)
+await click('Gold');await click('Normal');assert.equal(await active(),0)
+await p.reload();await profile()
+assert.equal(await banner.getAttribute('data-banner'),'Gold')
+assert.equal(await active(),0)
+await click('Animated')
+assert(await active()>=1)
+await p.waitForTimeout(550)
+assert(await p.locator('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+await p.locator('dialog').evaluate(el=>el.scrollTop=0)
+await p.screenshot({path:'/dev/shm/profile'+width+'.png'})
+await p.emulateMedia({reducedMotion:'reduce'})
+assert.equal(await active(),0)
+await p.emulateMedia({reducedMotion:'no-preference'})
+await click('Still')
+assert.equal(await active(),0)
+assert.deepEqual(errors,[])
+console.log(width,'banner passed')
+await p.close()
+}} finally{await b.close()}

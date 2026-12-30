@@ -1,0 +1,62 @@
+/* A shared set of controls for the home page and account tools. */
+body{--uiText:#f1f4f3;--uiMuted:#bbc5c1;--uiActive:#d2f5aa;--uiRadius:10px;--uiLarge:16px}
+body:not([data-skin]) :is(.page.landing,.rail,.clubStrip){color:var(--uiText)}
+body:not([data-skin]) .page.landing .panel.homeChoices{border-radius:var(--uiLarge)}
+body:not([data-skin]) .homeChoices .playBanner{border-radius:var(--uiLarge) var(--uiLarge) 0 0}
+body:not([data-skin]) .homeChoices :is(.playBanner p,.choice small,.homeLinks button,.quickStudy button),body:not([data-skin]) .rail :is(.sideRecord,.sideUser small,small,.icon,.sideSearch){color:var(--uiMuted)}
+body:not([data-skin]) .page.landing .homeChoices :is(.playGrid .choice,.quickStudy button,.homeLinks button),body .clubStrip button,body header.rail :is(.icon,.sideSearch,.sideUser,.memberLink,nav .navGroup>button){border-radius:var(--uiRadius)}
+body:not([data-skin]) .homeChoices :is(.playGrid .choice,.quickStudy button){background:#ffffff08;border:1px solid #ffffff17;color:var(--uiText)}
+body:not([data-skin]) .homeChoices :is(.playGrid .choice,.quickStudy button):hover{background:#ffffff14;border-color:#b5d9a0}
+body:not([data-skin]) .homeChoices :is(.playGrid .choice,.quickStudy button) svg:first-child{color:var(--uiActive);border-radius:var(--uiRadius)}
+body .clubStrip{background:var(--nav,#181e20);margin:0;padding:5px 16px;gap:8px;min-height:48px;border-bottom:1px solid #ffffff1f;justify-content:flex-end}
+body .clubStrip button{color:var(--uiText);font-weight:600;border:1px solid #ffffff20;background:#ffffff09;min-height:36px}
+body .clubStrip button:hover{background:#ffffff20}
+body header.rail .navWrap nav .navGroup>button[aria-current=page]{color:var(--uiActive);background:#31462d;font-weight:750;box-shadow:inset 0 -3px var(--uiActive)}
+body header.rail .navWrap nav .navGroup>button[aria-current=page]:before{display:none}
+body header.rail .headerActions button.icon{position:relative;min-width:40px;min-height:40px}
+body header.rail .headerActions button.icon>svg{width:20px;height:20px}
+:is(.rail,.clubStrip,.preferences,.homeChoices,.updateList) button:focus-visible{outline:2px solid #83c5ff;outline-offset:-2px}
+body .unreadDot{position:absolute;top:6px;right:5px;border-radius:50%;width:8px;height:8px;background:#c4f98d;box-shadow:0 0 0 2px #15231a}
+@media(min-width:1120px){
+ body header.rail .navWrap nav .navGroup>button[aria-current=page]{box-shadow:inset 4px 0 var(--uiActive)}
+ body .clubStrip{margin-left:var(--rail)}
+ body header.rail:not(.slim) .headerActions{gap:3px;justify-content:center;flex-wrap:wrap;height:auto;padding-block:6px}
+ body header.rail:not(.slim) .headerActions button.icon{width:40px}
+ body .rail~.page.landing{--right:clamp(350px,30vw,540px);--space:calc(100vw - var(--rail) - var(--right));--limit:clamp(460px,100svh - 157px,824px);--board:min(calc(var(--space) - 7.6vw),var(--limit));--gutter:clamp(20px,calc((var(--space) - var(--board))/3),160px)}
+ body .rail~.clubStrip~.page.landing{--limit:clamp(448px,100svh - 202px,824px);--board:min(calc(var(--space) - 7.6vw),var(--limit))}
+}
+@media(max-width:640px){
+ body .clubStrip{justify-content:center;gap:5px;padding:6px}
+ body .clubStrip button{min-height:40px;font-size:12px;padding:5px 9px}
+ body header.rail .headerActions{gap:1px}
+ body header.rail .headerActions button.icon{min-width:36px}
+}
+.updateList,.homeEditor,.versionList,.keyLogin{display:grid;gap:8px}
+.updateList{margin-block:10px;padding:12px;border:1px solid #ffffff25;border-radius:10px}
+.homeEditor>div,.updateItem{display:flex;align-items:center;gap:8px;font-size:13px}
+.homeEditor>div>span,.updateItem>span{flex:1;overflow-wrap:anywhere}
+.updateItem small{display:block;color:var(--uiMuted);margin-top:4px}
+.updateItem strong{color:var(--uiActive)}
+.homeEditor .smallBtn,.updateItem button{min-height:36px;min-width:36px}
+.keyLogin button{min-height:40px;white-space:normal}
+.rail .keyLogin{display:grid;gap:6px}
+.rail .keyLogin button{padding:6px 8px;font-size:12px}
+.rail.slim .keyLogin{display:none}
+@media(max-width:1119px){header.rail .keyLogin{display:none}}
+body[data-skin] .homeChoices .choice small{color:inherit}
+/* Three common home actions plus two board-square states. */
+body:not([data-skin]) header.rail .navWrap :is(.brand,.sideUser,.memberLink,nav .navGroup>button:not([aria-current=page]),.headerActions .icon),
+body:not([data-skin]) .page.landing .homeChoices .homeLinks button{
+ background:transparent;border:0;color:var(--uiText);border-radius:var(--uiRadius)
+}
+body:not([data-skin]) header.rail .navWrap nav .navGroup>button[aria-current=page],
+body:not([data-skin]) header.rail .navWrap .keyLogin .signInLink{
+ background:#31462d;color:var(--uiActive);border:0;border-radius:var(--uiRadius)
+}
+body:not([data-skin]) header.rail .navWrap :is(.sideSearch,.keyLogin .smallBtn){
+ background:var(--paper);border:1px solid #ffffff17;color:var(--uiText);border-radius:var(--uiRadius)
+}
+body:not([data-skin]) header.rail .navWrap :is(.sideRecord b,.sideSearch kbd){color:var(--uiMuted)}
+body:not([data-skin]) header.rail .navWrap .sideSearch kbd{border-radius:5px}
+body:not([data-skin]) header.rail .navWrap :is(.brand,.sideSearch,.sideUser,.memberLink,.keyLogin button,nav .navGroup>button:not([aria-current=page]),.headerActions .icon):hover,
+body:not([data-skin]) .page.landing .homeChoices .homeLinks button:hover{background:#ffffff19;color:var(--uiActive)}

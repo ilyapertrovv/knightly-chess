@@ -1,0 +1,255 @@
+.libraryTop .filterTrack {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.filterTrack i {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 8px;
+  background: #37432d;
+  z-index: -1;
+}
+.libraryTop .filterTrack button[aria-pressed='true'] {
+  background: transparent;
+  color: #c8ea9e;
+}
+.library .activity {
+  flex-direction: column;
+  min-width: 0;
+}
+.launchRow {
+  position: relative;
+  display: flex;
+  flex: 1;
+}
+.library .pin svg {
+  margin: auto;
+}
+.orderTools,
+.orderTools button,
+.pinNotice,
+.pinNotice button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.orderTools {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.orderToggle i {
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+.orderToggle i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: rotate(90deg);
+}
+.orderToggle[aria-expanded='true'] i:after {
+  transform: rotate(0);
+}
+.orderTray {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.orderTray[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.orderTray > div {
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  gap: 5px;
+}
+.library .orderTray button {
+  margin-top: 4px;
+  flex: none;
+  gap: 5px;
+  min-width: 42px;
+  height: 40px;
+  padding: 0 10px;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.library .orderTray svg {
+  margin: 0;
+  color: inherit;
+}
+.library .orderTray .handle {
+  flex: 1;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.library .orderTray button:focus-visible {
+  outline-offset: -3px;
+}
+.activity[data-source='true'] {
+  opacity: 0.62;
+}
+.activity[data-target='true'] {
+  outline: 2px solid #9ace71;
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+.pinNotice {
+  position: fixed;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  max-width: 92vw;
+  width: max-content;
+  z-index: 200;
+  padding: 7px 8px 7px 14px;
+  background: #202620;
+  color: #f2f8ee;
+  border: 1px solid #596354;
+  border-radius: 14px;
+  box-shadow: 0 6px 28px #0005;
+  font-size: 14px;
+  pointer-events: none;
+}
+.pinNotice button {
+  pointer-events: auto;
+  background: #c2e99e;
+  color: #203212;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.statHeadline b {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filterTrack i,
+  .orderToggle i:after {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .orderTray {
+    transition:
+      grid-template-rows 0.24s,
+      opacity 0.18s,
+      visibility 0.24s;
+  }
+  .pinNotice {
+    animation: undoIn 0.24s ease-out;
+  }
+  @keyframes undoIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  :is(.homeChoices, .library) button,
+  .reviewBars button {
+    transition:
+      scale 0.17s ease-out,
+      background-color 0.17s;
+  }
+  :is(.homeChoices, .library) button:active:not(:disabled),
+  .reviewBars button:active {
+    scale: 0.964;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body:not(:has(style[data-still]))
+      :is(.homeChoices .choice, .library .launch) {
+      position: relative;
+      overflow: hidden;
+      transition:
+        translate 0.17s ease-out,
+        scale 0.17s,
+        transform 0.17s;
+    }
+    body:not(:has(style[data-still])) .launch:hover {
+      translate: var(--pullX, 0) var(--pullY, 0);
+    }
+    .library .launch::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        145px circle at var(--spotX, 50%) var(--spotY, 50%),
+        #c7ffae1a,
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 0.22s;
+    }
+    body:not(:has(style[data-still]))
+      .library .launch:hover::after {
+      opacity: 1;
+    }
+    body:not(:has(style[data-still])) .homeLinks button {
+      transition:
+        padding 0.22s,
+        scale 0.15s;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    body:not(:has(style[data-still])) .homeLinks button::after {
+      content: '→';
+      display: inline-block;
+      width: 0;
+      opacity: 0;
+      transform: translateX(-7px);
+      transition:
+        width 0.22s,
+        opacity 0.18s,
+        transform 0.22s;
+    }
+    body:not(:has(style[data-still]))
+      .homeLinks
+      button:is(:hover, :focus-visible)::after {
+      width: 16px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+.library .orderTray button > svg:last-child {
+  margin: 0;
+  color: inherit;
+}
+.library .orderTray .handle:active {
+  cursor: grabbing;
+}
+.carryLabel {
+  position: fixed;
+  z-index: 300;
+  width: max-content;
+  max-width: min(196px, 90vw);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  pointer-events: none;
+  color: #192710;
+  background: #c6eaa5;
+  box-shadow: 0 5px 18px #0005;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-weight: 650;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pinNotice button:hover svg {
+    transform: rotate(-24deg);
+  }
+  .pinNotice button svg {
+    transition: transform 0.18s;
+  }
+}

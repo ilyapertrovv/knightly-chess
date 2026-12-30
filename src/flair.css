@@ -1,0 +1,163 @@
+.flairBox {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  background: #0c10193d;
+  border: 1px solid #818ba835;
+  border-radius: 14px;
+  container-type: inline-size;
+}
+.flairHeading,
+.flairHeading > span,
+.flairSearch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.flairHeading {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+}
+.flairHeading small {
+  font-weight: 500;
+  color: #adb6cd;
+}
+.flairSearch {
+  width: 100%;
+  border: 1px solid #68738d80;
+  padding: 0 10px;
+  background: #101520;
+  border-radius: 9px;
+  color: #abb5cb;
+  min-height: 40px;
+}
+.flairSearch:focus-within {
+  border-color: #b5da8b;
+  box-shadow: 0 0 0 2px #b5da8b21;
+}
+.editProfile .flairSearch input[type='search'] {
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  outline: none;
+  box-shadow: none;
+  border: 0;
+  padding: 8px 0;
+  color: #f3f5ff;
+  background: transparent;
+}
+.flairSearch input::placeholder {
+  color: #939fb6;
+}
+.flairSearch input::-webkit-search-cancel-button {
+  display: none;
+}
+.flairSearch button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  color: inherit;
+}
+.flairGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.flairGrid button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 46px;
+  background: #ffffff08;
+  border: 1px solid #96a4be38;
+  border-radius: 10px;
+  min-width: 0;
+  padding: 0;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.flairGrid button:hover {
+  background: #a0ace722;
+  border-color: #a5b2d693;
+}
+.flairGrid button[aria-pressed='true'] {
+  background: #9ecb661f;
+  border-color: #a9d77c;
+}
+.flairGrid button:focus-visible {
+  outline: 2px solid #b7c5ff;
+  outline-offset: 2px;
+}
+.flairGrid i {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  background: #acd77d;
+  color: #16210e;
+  border: 2px solid #1c2230;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.flairIcon {
+  display: inline-flex; justify-content: center;
+  place-items: center;
+  vertical-align: middle;
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+}
+.flairBox .flairIcon {
+  font-size: 18px;
+}
+.flairGrid .flairIcon {
+  font-size: 19px;
+}
+.flairIcon.flairIcon svg,
+.rail .sideUser .flairIcon svg {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  margin: 0;
+  border-radius: 0;
+  transform: none;
+  filter: none;
+}
+.flairIcon.flairIcon svg.piece {
+  width: 125%;
+  height: 125%;
+  justify-self: center;
+  align-self: center;
+}
+.flairNone {
+  text-align: center;
+  font-size: 13px;
+  color: #bbc4d9;
+}
+.flairNone button {
+  color: #b4dc88;
+  font-weight: 700;
+}
+@container (max-width:290px) {
+  .flairGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flairHeading small {
+    display: none;
+  }
+}
+@container (max-width:215px) {
+  .flairGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

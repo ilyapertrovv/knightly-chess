@@ -1,0 +1,33 @@
+.page .reviewPanel .gradeInfo .lineActions,.lineChoices {display:flex;gap:7px;flex-wrap:wrap}
+.page .reviewPanel .gradeInfo .lineActions button:not(.nextBest) {border:1px solid #aaca8c50;background:#90c36b15;border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.2;font-weight:650;min-height:34px;flex:1 0 auto}
+.page .reviewPanel .gradeInfo .lineActions button:hover {background:#90c36b30}
+.page .reviewPanel .gradeInfo .mentor .coachLineToggle {color:#345e23;text-decoration:underline;text-underline-offset:3px}
+.page .reviewPanel .gradeInfo .mentor .coachLine b,.page .reviewPanel .gradeInfo .mentor .coachLine small {color:#293b32}
+dialog:has(.reviewLines) {width:min(94vw,490px);max-height:94dvh}
+dialog:has(.reviewLines) .modal {padding:16px;gap:12px}
+.reviewLines {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.lineChoices button,.lineChips button {border:1px solid #ffffff24;background:#ffffff08;border-radius:8px;color:inherit;padding:6px 10px;font-size:13px}
+.lineChoices button {display:grid;text-align:left;gap:2px;flex:1}
+.lineChoices b {font-size:16px}
+.reviewLines small {color:#bcc6c6;font-size:12px}
+.lineChoices [aria-pressed=true],.lineChips [aria-pressed=true] {background:#a0cf7230;border-color:#acd57e;color:#cdf3ab}
+.lineChoices [aria-pressed=true] small,.lineNotes small {color:#c7e49e}
+.reviewLines .retryBoard {width:min(100%,46dvh);margin:auto}
+.reviewLines .lineNotes p {margin:3px 0 0;color:inherit;font-size:14px;min-height:2.8em;line-height:1.4}
+.lineChips {display:flex;flex-wrap:wrap;gap:4px}
+.lineChips button {font-variant-numeric:tabular-nums;padding:6px 8px}
+.reviewLines .steps {width:100%;margin:0}
+.reviewLines .primary {min-height:38px}
+
+.maiaCheck,.reviewTrend{padding:14px;border:1px solid #89979042;border-radius:12px;display:grid;gap:10px;min-width:0;background:#819b7c0c}
+.maiaCheck h3,.reviewTrend h3{margin:0}
+.checkTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+.checkTools select{padding:7px;border-radius:6px}
+.pickHistory{max-height:210px;overflow:auto}
+.pickHistory button{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;width:100%;text-align:left;gap:4px;font-size:12px;padding:9px 5px;border-bottom:1px solid #8883}
+.pickHistory button:hover,.reviewBars button:hover{background:#93b77529}
+.reviewBars{display:flex;gap:3px;align-items:end}
+.reviewBars button{flex:1;max-width:54px;min-width:0;display:grid;justify-items:center;gap:5px;font-size:clamp(10px,2.6vw,12px);padding:4px 0}
+.reviewBars span{height:68px;display:flex;align-items:end;width:75%;border-radius:4px;background:#8882}
+.reviewBars i{display:block;width:100%;background:#86ae69;border-radius:4px}
+.reviewTrend .smallBtn{justify-self:start;max-width:100%;overflow-wrap:anywhere;white-space:normal}
