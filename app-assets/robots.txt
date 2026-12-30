@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /.netlify/
+Sitemap: https://velvety-travesseiro-05ab24.netlify.app/sitemap.xml

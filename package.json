@@ -1,0 +1,36 @@
+{
+  "name": "knightly",
+  "version": "1.0.0",
+  "description": "A local chess practice and analysis board",
+  "scripts": {
+    "build": "tsc && KNIGHTLY_SITE=1 node scripts/build.mjs && node scripts/owner.mjs && node scripts/prepare-ship.mjs",
+    "test": "node tests/reliability.mjs",
+    "dev": "bash scripts/dev-ship.sh 4370"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@netlify/identity": "^2.0.1",
+    "chess.js": "^1.4.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "maia3-js": "^0.2.0",
+    "onnxruntime-web": "^1.24.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
